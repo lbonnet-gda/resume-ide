@@ -7,10 +7,11 @@ updates:
         groups:
             composer:
                 patterns: [ '*' ]
-        # Symfony minor/major upgrades also need extra.symfony.require and recipe updates: done by hand.
+        # Symfony upgrades also need extra.symfony.require and recipe updates: done by hand. Raise this bound at each
+        # upgrade. It only holds back the framework packages: Symfony UX (3.x) and the polyfills (1.x) stay below it.
         ignore:
             -   dependency-name: symfony/*
-                update-types: [ version-update:semver-minor, version-update:semver-major ]
+                versions: [ '>=8.2' ]
         labels: [ tech ]
         commit-message:
             prefix: chore(deps)
