@@ -59,7 +59,7 @@ final class FileControllerTest extends WebTestCase
     {
         new AppFixtures()->load($this->entityManager);
 
-        foreach (['/src/Experience/Nope.php', '/src/Experience', '/src/../README.md'] as $url) {
+        foreach (['/src/Experience/Nope.php', '/src/Experience', '/src//Experience/AcmeCorp.php'] as $url) {
             $this->client->request('GET', $url);
 
             self::assertResponseStatusCodeSame(404, $url);
