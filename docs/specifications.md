@@ -218,6 +218,14 @@ Versions are checked when the project is initialized.
   The PR takes the issue's label, and its title follows Conventional Commits, like the commits.
 - Conventional Commits, atomic commits, merged with a merge commit (atomic history preserved).
 - Every PR is reviewed and merged by the owner. CI must pass.
+- **Releases**: a GitHub release published from `main`, tagged with semantic versioning, starting at `v1.0.0` at
+  launch. Patch for fixes and dependency updates, minor for new features (e.g. M3), major for a redesign or broken
+  URLs. Release notes are generated from the PR labels (`.github/release.yml`) and reviewed by the owner before
+  publishing.
+- **Deployment**: publishing a release deploys it. The workflow runs the checks, pushes the Docker image to GHCR with
+  the version tag, then updates the server over SSH (pull, restart, migrations, backup first) and checks that the site
+  answers. It can also be run by hand on an older tag to roll back. Pre-releases don't deploy. The SSH secrets live in
+  a GitHub `production` environment limited to release tags.
 
 ### 7.2 Team and workflow
 
@@ -252,7 +260,8 @@ Per feature: issue → mockup if UI → client validation → implementation →
 
 **M2 — Release**
 
-- Hosting choice, deployment, domain, HTTPS.
+- Hosting choice, domain, HTTPS.
+- Release-triggered deployment (see 7.1), generated release notes, and SQLite backups.
 - `trusted_proxies` if the site runs behind a reverse proxy, and `trusted_hosts`: the login's same-origin check and
   throttling depend on them, and so do the absolute URLs (canonical, `og:url`).
 - A real `APP_SECRET`: Live Component signs the terminal's state with it, and every page fails without it.
@@ -270,6 +279,7 @@ Decided:
 
 - Content in French first, English later (see 4.2).
 - No photo, neither on the website nor in the PDF.
+- Releases with semantic versioning; publishing a release deploys it (see 7.1).
 
 Open:
 
